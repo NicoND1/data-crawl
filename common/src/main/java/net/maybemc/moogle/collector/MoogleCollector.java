@@ -3,7 +3,6 @@ package net.maybemc.moogle.collector;
 import net.maybemc.meybee.api.Meybee;
 import net.maybemc.moogle.Moogle;
 import net.maybemc.moogle.MoogleObject;
-import net.maybemc.moogle.generator.MoogleGenerateEmptyException;
 import net.maybemc.moogle.generator.MoogleGenerator;
 
 import java.util.Collection;

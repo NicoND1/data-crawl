@@ -10,12 +10,15 @@ import java.util.List;
 /**
  * @author Nico_ND1
  */
-public class MoogleInstance implements Moogle {
+public abstract class MoogleInstance implements Moogle {
     private final List<MoogleService<? extends MoogleObject>> services;
 
     public MoogleInstance() {
         this.services = new ArrayList<>();
+        registerTasks();
     }
+
+    public abstract void registerTasks();
 
     @Override
     public void registerService(MoogleService<? extends MoogleObject> service) {
@@ -57,6 +60,11 @@ public class MoogleInstance implements Moogle {
             .filter(service -> service.getType().isAssignableFrom(type))
             .map(service -> (MoogleService<MO>) service)
             .toList();
+    }
+
+    @Override
+    public Collection<MoogleService<?>> getServices() {
+        return services;
     }
 
     @Override

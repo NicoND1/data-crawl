@@ -46,7 +46,7 @@ public abstract class MoogleServiceDatabase<MO extends MoogleObject> implements 
         }
     }
 
-    protected abstract void feed(Collection<MO> object, Connection connection) throws SQLException;
+    protected abstract void feed(Collection<MO> objects, Connection connection) throws SQLException;
 
     protected boolean runAsync() {
         return true;
