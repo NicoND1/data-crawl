@@ -17,6 +17,8 @@ public interface Moogle {
 
     <MO extends MoogleObject> void feed(MO object);
 
+    <MO extends MoogleObject> void feed(Collection<MO> objects);
+
     <MO extends MoogleObject> Collection<MoogleService<MO>> getServices(Class<MO> type);
 
     <MO extends MoogleObject> void registerCollector(MoogleCollector<MO> collector);

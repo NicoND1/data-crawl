@@ -9,6 +9,7 @@ import net.maybemc.moogle.MoogleObject;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Collection;
 
 /**
  * @author Nico_ND1
@@ -29,10 +30,10 @@ public abstract class MoogleServiceDatabase<MO extends MoogleObject> implements 
     }
 
     @Override
-    public void feed(MO object) {
+    public void feed(Collection<MO> objects) {
         Runnable feeder = () -> {
             try (Connection connection = database.getConnection()) {
-                feed(object, connection);
+                feed(objects, connection);
             } catch (SQLException e) {
                 Moogle.LOGGER.error("Error feeding moogle service " + getType().getName(), e);
             }
@@ -45,7 +46,7 @@ public abstract class MoogleServiceDatabase<MO extends MoogleObject> implements 
         }
     }
 
-    protected abstract void feed(MO object, Connection connection) throws SQLException;
+    protected abstract void feed(Collection<MO> object, Connection connection) throws SQLException;
 
     protected boolean runAsync() {
         return true;

@@ -1,4 +1,6 @@
-package net.maybemc.moogle;
+package net.maybemc.moogle.objects;
+
+import net.maybemc.moogle.MoogleObject;
 
 /**
  * @author Nico_ND1

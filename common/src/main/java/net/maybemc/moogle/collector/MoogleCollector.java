@@ -6,6 +6,8 @@ import net.maybemc.moogle.MoogleObject;
 import net.maybemc.moogle.generator.MoogleGenerateEmptyException;
 import net.maybemc.moogle.generator.MoogleGenerator;
 
+import java.util.Collection;
+
 /**
  * @author Nico_ND1
  */
@@ -23,22 +25,19 @@ public abstract class MoogleCollector<MO extends MoogleObject> {
     public abstract void stop();
 
     public void collect() {
-        MO generate;
-        try {
-            generate = getGenerator().generate();
-        } catch (MoogleGenerateEmptyException ignored) {
+        Collection<MO> generatedObjects = getGenerator().generate();
+        if (generatedObjects.isEmpty()) {
             Moogle.LOGGER.info("Stopping moogle collector for generator " + getGenerator() + " because it's empty");
             stop();
             return;
         }
 
-        onCollect(generate);
+        onCollect(generatedObjects);
     }
 
-    protected void onCollect(MO object) {
+    protected void onCollect(Collection<MO> objects) {
         Moogle moogle = Meybee.getInstance().getProvider(Moogle.class);
-        moogle.feed(object);
-        Moogle.LOGGER.debug("Feeding collect object " + object + " (" + object.getClass().getName() + ")");
+        moogle.feed(objects);
     }
 
     public MoogleGenerator<MO> getGenerator() {

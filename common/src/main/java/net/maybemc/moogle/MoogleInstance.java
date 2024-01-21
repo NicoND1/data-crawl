@@ -25,14 +25,28 @@ public class MoogleInstance implements Moogle {
 
     @Override
     public <MO extends MoogleObject> void feed(MO object) {
-        Collection<MoogleService<MO>> services = getServices((Class<MO>) object.getClass());
+        feed(List.of(object), (Class<MO>) object.getClass());
+    }
+
+    @Override
+    public <MO extends MoogleObject> void feed(Collection<MO> objects) {
+        if (objects.isEmpty()) {
+            throw new IllegalStateException("Tried to feed empty moogle objects");
+        }
+
+        MO object = objects.iterator().next();
+        feed(objects, (Class<MO>) object.getClass());
+    }
+
+    private <MO extends MoogleObject> void feed(Collection<MO> objects, Class<MO> clazz) {
+        Collection<MoogleService<MO>> services = getServices(clazz);
         if (services.isEmpty()) {
-            Moogle.LOGGER.debug("Tried to feed object " + object.getClass().getName() + " but no service was found");
+            Moogle.LOGGER.debug("Tried to feed object " + clazz.getName() + " but no service was found");
         } else {
-            Moogle.LOGGER.debug("Feeding object " + object.getClass().getName() + " to " + services.size() + " services");
+            Moogle.LOGGER.debug("Feeding object " + clazz.getName() + " to " + services.size() + " services");
             for (MoogleService<MO> service : services) {
-                service.feed(object);
-                Moogle.LOGGER.debug("Fed object " + object.getClass().getName() + " to service " + service.getClass().getName());
+                service.feed(objects);
+                Moogle.LOGGER.debug("Fed object " + clazz.getName() + " to service " + service.getClass().getName());
             }
         }
     }
