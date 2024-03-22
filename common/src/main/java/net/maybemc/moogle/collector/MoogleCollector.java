@@ -26,8 +26,6 @@ public abstract class MoogleCollector<MO extends MoogleObject> {
     public void collect() {
         Collection<MO> generatedObjects = getGenerator().generate();
         if (generatedObjects.isEmpty()) {
-            Moogle.LOGGER.info("Stopping moogle collector for generator " + getGenerator() + " because it's empty");
-            stop();
             return;
         }
 

@@ -1,0 +1,19 @@
+{
+  "group": "net.maybemc",
+  "name": "moogle",
+  "version": "1.0.0",
+  "author": "Nico_ND1",
+  "main": "net.maybemc.moogle.cloudnet.MoogleModule",
+  "properties": {
+    "test_property_for_runtime": "foo bar"
+  },
+  "dataFolder": "moogle",
+  "dependencies": [
+    {
+      "group": "net.maybemc",
+      "name": "meybee",
+      "version": "1.0.0"
+    }
+  ],
+  "repos": []
+}

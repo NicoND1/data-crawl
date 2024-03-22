@@ -1,0 +1,7 @@
+name: moogle
+author: Nico_ND1
+version: ${project.version}
+main: net.maybemc.moogle.spigot.MooglePlugin
+
+depend:
+    - CloudNet-Bridge

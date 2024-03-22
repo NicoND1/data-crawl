@@ -34,7 +34,8 @@ public abstract class MoogleInstance implements Moogle {
     @Override
     public <MO extends MoogleObject> void feed(Collection<MO> objects) {
         if (objects.isEmpty()) {
-            throw new IllegalStateException("Tried to feed empty moogle objects");
+            Moogle.LOGGER.debug("Tried to feed empty collection of objects");
+            return;
         }
 
         MO object = objects.iterator().next();
