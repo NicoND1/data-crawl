@@ -12,6 +12,7 @@ import net.maybemc.moogle.objects.lottery.LotteryChestOpeningDatabaseService;
 import net.maybemc.moogle.objects.service.ServiceUsageSnapshot;
 import net.maybemc.moogle.objects.service.ServiceUsageSnapshotDatabaseService;
 import net.maybemc.moogle.objects.service.ServiceUsageSnapshotGenerator;
+import net.maybemc.moogle.objects.socials.SocialsUsageDatabaseService;
 import net.maybemc.moogle.objects.user.WalletEntryDatabaseService;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -31,6 +32,7 @@ public class MooglePlugin extends JavaPlugin {
         moogle.registerService(new WalletEntryDatabaseService());
         moogle.registerService(new BedWarsShopItemPurchaseDatabaseService());
         moogle.registerService(new AurelionGameDatabaseService());
+        moogle.registerService(new SocialsUsageDatabaseService());
 
         moogle.registerService(new ServiceUsageSnapshotDatabaseService());
 
