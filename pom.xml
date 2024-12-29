@@ -6,7 +6,7 @@
 
   <groupId>net.maybemc</groupId>
   <artifactId>moogle</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>1.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <modules>
     <module>common</module>
@@ -16,8 +16,8 @@
   </modules>
 
   <properties>
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <cloudnet.version>3.4.0-RELEASE</cloudnet.version>
   </properties>
@@ -29,7 +29,11 @@
     </repository>
     <repository>
       <id>maybemc-maven-snapshots</id>
-      <url>https://maven.pkg.jetbrains.space/maybemc/p/maybemc/maven-snapshots</url>
+      <url>https://nexus.reluxa.net/repository/maven-snapshots</url>
+    </repository>
+    <repository>
+      <id>maybemc-maven-releases</id>
+      <url>https://nexus.reluxa.net/repository/maven-releases</url>
     </repository>
     <repository>
       <id>cloudnet-releases</id>
@@ -72,21 +76,21 @@
     <dependency>
       <groupId>net.maybemc.meybee</groupId>
       <artifactId>api</artifactId>
-      <version>1.10.0</version>
+      <version>1.12.0</version>
       <scope>provided</scope>
     </dependency>
 
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
-      <version>1.18.24</version>
+      <version>1.18.30</version>
       <scope>provided</scope>
     </dependency>
 
     <dependency>
       <groupId>net.md-5</groupId>
       <artifactId>bungeecord-chat</artifactId>
-      <version>1.20-R0.1-SNAPSHOT</version>
+      <version>1.21-R0.1-SNAPSHOT</version>
       <scope>provided</scope>
     </dependency>
 
@@ -151,10 +155,13 @@
   </build>
 
   <distributionManagement>
+    <repository>
+      <id>reluxa-releases</id>
+      <url>https://nexus.reluxa.net/repository/maven-releases/</url>
+    </repository>
     <snapshotRepository>
-      <id>maybemc-maven-snapshots</id>
-      <name>maybemc-snapshots</name>
-      <url>https://maven.pkg.jetbrains.space/maybemc/p/maybemc/maven-snapshots</url>
+      <id>reluxa-snapshots</id>
+      <url>https://nexus.reluxa.net/repository/maven-snapshots/</url>
     </snapshotRepository>
   </distributionManagement>
 

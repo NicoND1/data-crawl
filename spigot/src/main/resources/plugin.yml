@@ -2,6 +2,7 @@ name: moogle
 author: Nico_ND1
 version: ${project.version}
 main: net.maybemc.moogle.spigot.MooglePlugin
+api-version: 1.21
 
 depend:
     - CloudNet-Bridge
