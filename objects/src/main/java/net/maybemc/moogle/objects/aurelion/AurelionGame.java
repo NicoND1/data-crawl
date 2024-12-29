@@ -5,6 +5,7 @@ import net.maybemc.moogle.MoogleObject;
 import net.maybemc.moogle.standards.TimeRanged;
 
 import java.util.Date;
+import java.util.UUID;
 
 /**
  * @author Nico_ND1
@@ -18,4 +19,5 @@ public class AurelionGame implements MoogleObject, TimeRanged {
     private String variant;
     private String map;
     private long duration;
+    private UUID serverId;
 }
