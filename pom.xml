@@ -28,12 +28,12 @@
       <url>https://repo1.maven.org/maven2/</url>
     </repository>
     <repository>
-      <id>maybemc-maven-snapshots</id>
-      <url>https://nexus.reluxa.net/repository/maven-snapshots</url>
+      <id>reluxa-snapshots</id>
+      <url>https://nexus.plantaria.net/repository/maven-snapshots</url>
     </repository>
     <repository>
-      <id>maybemc-maven-releases</id>
-      <url>https://nexus.reluxa.net/repository/maven-releases</url>
+      <id>reluxa-releases</id>
+      <url>https://nexus.plantaria.net/repository/maven-releases</url>
     </repository>
     <repository>
       <id>cloudnet-releases</id>
@@ -76,7 +76,7 @@
     <dependency>
       <groupId>net.maybemc.meybee</groupId>
       <artifactId>api</artifactId>
-      <version>1.12.0</version>
+      <version>1.19.0</version>
       <scope>provided</scope>
     </dependency>
 
@@ -157,11 +157,11 @@
   <distributionManagement>
     <repository>
       <id>reluxa-releases</id>
-      <url>https://nexus.reluxa.net/repository/maven-releases/</url>
+      <url>https://nexus.plantaria.net/repository/maven-releases/</url>
     </repository>
     <snapshotRepository>
       <id>reluxa-snapshots</id>
-      <url>https://nexus.reluxa.net/repository/maven-snapshots/</url>
+      <url>https://nexus.plantaria.net/repository/maven-snapshots/</url>
     </snapshotRepository>
   </distributionManagement>
 

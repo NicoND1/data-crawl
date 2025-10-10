@@ -12,6 +12,7 @@ import java.util.Date;
 @Data
 public class ServiceUsageSnapshot implements MoogleObject, Timed {
     private String name;
+    private String fullName;
     private Date time;
     private long heapMemoryUsage;
     private long heapMemoryUsageMax;

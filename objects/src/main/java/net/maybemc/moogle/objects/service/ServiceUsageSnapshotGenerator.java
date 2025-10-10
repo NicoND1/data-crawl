@@ -16,12 +16,18 @@ import java.util.List;
  */
 public class ServiceUsageSnapshotGenerator implements MoogleGenerator<ServiceUsageSnapshot> {
     private final String name;
+    private final String fullName;
     private final int sizeThreshold;
     private List<ServiceUsageSnapshot> snapshots;
 
-    public ServiceUsageSnapshotGenerator(String name, int sizeThreshold) {
+    public ServiceUsageSnapshotGenerator(String name, String fullName, int sizeThreshold) {
         this.name = name;
+        this.fullName = fullName;
         this.sizeThreshold = sizeThreshold;
+    }
+
+    public ServiceUsageSnapshotGenerator(String name, int sizeThreshold) {
+        this(name, name, sizeThreshold);
     }
 
     @Override
@@ -46,6 +52,7 @@ public class ServiceUsageSnapshotGenerator implements MoogleGenerator<ServiceUsa
 
         ServiceUsageSnapshot snapshot = new ServiceUsageSnapshot();
         snapshot.setName(name);
+        snapshot.setFullName(fullName);
         snapshot.setTime(new Date());
         snapshot.setHeapMemoryUsage(memoryMXBean.getHeapMemoryUsage().getUsed());
         snapshot.setHeapMemoryUsageMax(memoryMXBean.getHeapMemoryUsage().getMax());
